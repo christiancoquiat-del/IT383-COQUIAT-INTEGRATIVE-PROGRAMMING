@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { Student } from './pages/users/student/student';
 import { Admin } from './pages/users/admin/admin';
 import { Instructor } from './pages/users/instructor/instructor';
+import { usersModel } from './Models/usersModel';
 
 interface Users {
   email: string;
@@ -33,7 +34,8 @@ export class App {
   resultReg: any = '';
   messageReg: any = '';
   hasLogin: boolean = false;
-
+  hasValidated: boolean = false;
+  newuserList: usersModel[] = [];
   userList: Users[] = [
     { email: 'chris@gmail.com', password: '123', type: 'admin' },
     { email: 'tian@gmail.com', password: '123', type: 'instructor' },
@@ -63,9 +65,10 @@ export class App {
   }
 
   validateRegister(){
-    const existingUser = this.userList.find(
-      user => user.email === this.emailReg
-    );
+    const existingUser = this.userList.find(user => user.email === this.emailReg);
+    if(this.emailReg.length <= 0){
+      this.messageReg = "Invalid Email";
+    } else
     if(existingUser){
       this.messageReg = "Email already exists";
     } else {
@@ -75,7 +78,18 @@ export class App {
         type: "student"
       };
       this.messageReg = "Successfully registered!";
+      this.hasValidated = true;
+      this.loadTableValues();
     }
+  }
+  loadTableValues(){
+    const newUser: usersModel = {
+      username: this.usernameReg,
+      email: this.emailReg,
+      password: this.passwordReg
+    };
+
+    this.newuserList.push(newUser);
   }
   logout(){
     this.wantLogin = true;

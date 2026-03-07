@@ -133,3 +133,15 @@ p{
   font-size:14px;
   letter-spacing:.5px;
 }
+
+table{
+  color: white;
+  border-spacing: 0;
+  width: 100%;
+}
+table thead th{
+  border: 1px solid white;
+}
+table tbody td {
+  border: 1px solid white;
+}
