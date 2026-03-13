@@ -11,6 +11,7 @@ interface Users {
   email: string;
   password: string;
   type: string;
+  username: string;
 }
 
 @Component({
@@ -28,6 +29,7 @@ export class App {
   password: string = '';
   answer: string = '';
   role: string = '';
+  username: string = '';
   usernameReg: string = '';
   emailReg: string = '';
   passwordReg: string = '';
@@ -37,20 +39,31 @@ export class App {
   hasValidated: boolean = false;
   newuserList: usersModel[] = [];
   userList: Users[] = [
-    { email: 'chris@gmail.com', password: '123', type: 'admin' },
-    { email: 'tian@gmail.com', password: '123', type: 'instructor' },
-    { email: 'chan@gmail.com', password: '123', type: 'student' }
+    { email: 'chris@gmail.com', password: '123', type: 'admin',username:'chris'},
+    { email: 'tian@gmail.com', password: '123', type: 'instructor',username:'tian'},
+    { email: 'chan@gmail.com', password: '123', type: 'student', username:'chan'}
   ];
 
   public Validate() {
-    const login = this.userList.find(user => user.email === this.email && user.password === this.password);
+    const login = this.userList.find(user => user.email === this.email && user.password === this.password && user.username === this.username);
+    const is_registered = this.newuserList.find(user => user.email === this.email && user.password === this.password && user.username === this.username);
     if (login) {
       this.answer = 'Login success';
       this.role = login.type;
+      this.username = login.username;
+      this.email = login.email;
       this.hasLogin = true;
-    } else {
+    } 
+    else if (is_registered) {
+      this.answer = 'Login success';
+      this.username = is_registered.username;
+      this.email = is_registered.email;
+      this.role = 'student';
+      this.hasLogin = true;
+    } 
+    else {
       this.answer = 'Invalid login';
-      this.role = 'Unknown user.';
+      this.role = '';
       this.hasLogin = false;
     }
   }
@@ -68,12 +81,12 @@ export class App {
     const existingUser = this.userList.find(user => user.email === this.emailReg);
     if(this.emailReg.length <= 0){
       this.messageReg = "Invalid Email";
-    } else
-    if(existingUser){
+    } else if(existingUser){
       this.messageReg = "Email already exists";
     } else {
       const newUser: Users = {
         email: this.emailReg,
+        username: this.username,
         password: this.passwordReg,
         type: "student"
       };
@@ -86,7 +99,8 @@ export class App {
     const newUser: usersModel = {
       username: this.usernameReg,
       email: this.emailReg,
-      password: this.passwordReg
+      password: this.passwordReg,
+      type: "student"
     };
 
     this.newuserList.push(newUser);

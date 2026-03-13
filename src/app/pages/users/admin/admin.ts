@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input} from '@angular/core';
 
 @Component({
   selector: 'app-admin',
@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './admin.css',
 })
 export class Admin {
-
+  @Input() username!: string;
 }

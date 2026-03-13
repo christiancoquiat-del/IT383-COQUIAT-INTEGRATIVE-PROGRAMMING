@@ -12,12 +12,17 @@
   </div>
 </div>
 
-<div class="page" *ngIf="wantLogin && !wantRegister && !role">
+<div class="page" *ngIf="wantLogin && !wantRegister && !role && !hasLogin">
   <div class="card">
     <h2>Login</h2>
+    
     <div class="input-group">
       <label>Email</label>
       <input [(ngModel)]="email" type="email">
+    </div>
+    <div class="input-group">
+      <label>Username</label>
+      <input [(ngModel)]="username" type="text">
     </div>
     <div class="input-group">
       <label>Password</label>
@@ -50,17 +55,19 @@
     </p>
     <table *ngIf="hasValidated">
       <thead>
-        <th>Username</th>
         <th>Email</th>
+        <th>Username</th>
+        <th>Type</th>
       </thead>
       <tbody *ngFor="let users of newuserList">
         <td>{{users.email}}</td>
         <td>{{users.username}}</td>
+        <td>{{users.type}}</td>
       </tbody>
     </table>
   </div>
 </div>
 <router-outlet></router-outlet>
-<app-student *ngIf="role === 'student'"></app-student>
-<app-admin *ngIf="role === 'admin'"></app-admin>
-<app-instructor *ngIf="role === 'instructor'"></app-instructor>
+<app-student *ngIf="role === 'student'" [username]="username"></app-student>
+<app-admin *ngIf="role === 'admin'" [username]="username"></app-admin>
+<app-instructor *ngIf="role === 'instructor'" [username]="username"></app-instructor>
