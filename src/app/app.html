@@ -14,24 +14,34 @@
 
 <div class="page" *ngIf="wantLogin && !wantRegister && !role && !hasLogin">
   <div class="card">
-    <h2>Login</h2>
-    
-    <div class="input-group">
-      <label>Email</label>
-      <input [(ngModel)]="email" type="email">
-    </div>
-    <div class="input-group">
-      <label>Username</label>
-      <input [(ngModel)]="username" type="text">
-    </div>
-    <div class="input-group">
-      <label>Password</label>
-      <input [(ngModel)]="password" type="password">
-    </div>
-    <button (click)="Validate()">Sign In</button>
-    <p [style.color]="answer !== 'Login success' ? 'red' : 'green'">
-      {{answer}} {{role}}
+    <form [formGroup]="loginForm">
+      <h2>Login</h2>
+      <div class="input-group">
+        <label>Email</label>
+        <input formControlName="email" type="email">
+        <small *ngIf="submitted && loginForm.controls.email.errors?.['required']">
+          Email is required
+        </small>
+      </div>
+      <div class="input-group">
+        <label>Username</label>
+        <input formControlName="username" type="text">
+        <small *ngIf="submitted && loginForm.controls.username.errors?.['required']">
+          Username is required
+        </small>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input formControlName="password" type="password">
+        <small *ngIf="submitted && loginForm.controls.password.errors?.['required']">
+          Password is required
+        </small>
+      </div>
+      <button type="button" (click)="Validate()">Sign In</button>
+      <p [style.color]="answer !== 'Login success' ? 'red' : 'green'">
+        {{answer}} {{role}}
     </p>
+    </form>
   </div>
 </div>
 <div class="page" *ngIf="!wantLogin && wantRegister && !role">

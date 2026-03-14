@@ -24,7 +24,9 @@ body{
   font-weight:600;
   letter-spacing:.5px;
 }
-
+small{
+  color: white;
+}
 .logo{
   font-size:40px;
   color:#00f2ff;
