@@ -46,16 +46,18 @@ small{
 }
 
 .page{
-  height:calc(100vh - 70px);
+  height:auto;
+  min-height: 100vh;
   display:flex;
   align-items:center;
   justify-content:center;
-
   background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
 }
-
+p{
+  color: white;
+}
 .card{
-  width:380px;
+  width:auto;
   padding:45px;
 
   border-radius:18px;

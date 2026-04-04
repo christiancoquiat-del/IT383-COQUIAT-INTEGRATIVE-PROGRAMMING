@@ -1,7 +1,7 @@
 import { createRequire } from 'module';const require = createRequire(import.meta.url);
 import {
   Title
-} from "./chunk-JI4M5K3D.js";
+} from "./chunk-6ZDMYMIB.js";
 import {
   HashLocationStrategy,
   LOCATION_INITIALIZED,
@@ -13,7 +13,7 @@ import {
   PlatformLocation,
   PlatformNavigation,
   ViewportScroller
-} from "./chunk-TVHYUTCY.js";
+} from "./chunk-BYZ7OSIB.js";
 import {
   APP_BOOTSTRAP_LISTENER,
   ApplicationRef,
@@ -66,7 +66,6 @@ import {
   provideEnvironmentInitializer,
   publishExternalGlobalUtil,
   reflectComponentType,
-  require_cjs,
   require_operators,
   runInInjectionContext,
   setClassMetadata,
@@ -90,7 +89,10 @@ import {
   ɵɵloadQuery,
   ɵɵqueryRefresh,
   ɵɵsanitizeUrlOrResourceUrl
-} from "./chunk-X5E2CV27.js";
+} from "./chunk-X7ARPGFS.js";
+import {
+  require_cjs
+} from "./chunk-O5J3CNTX.js";
 import {
   __spreadProps,
   __spreadValues,
@@ -5805,4 +5807,4 @@ export {
   mapToResolve,
   VERSION
 };
-//# sourceMappingURL=chunk-VHQDE4JT.js.map
+//# sourceMappingURL=chunk-ERJ4R4XB.js.map

@@ -8,7 +8,7 @@ import {
   getDOM,
   parseCookieValue,
   setRootDomAdapter
-} from "./chunk-TVHYUTCY.js";
+} from "./chunk-BYZ7OSIB.js";
 import {
   APP_BOOTSTRAP_LISTENER,
   APP_ID,
@@ -70,7 +70,6 @@ import {
   performanceMarkFeature,
   platformCore,
   provideStabilityDebugging,
-  require_cjs,
   require_operators,
   runInInjectionContext,
   setClassMetadata,
@@ -86,7 +85,10 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-X5E2CV27.js";
+} from "./chunk-X7ARPGFS.js";
+import {
+  require_cjs
+} from "./chunk-O5J3CNTX.js";
 import {
   __objRest,
   __spreadProps,
@@ -4102,4 +4104,4 @@ export {
   provideClientHydration,
   VERSION
 };
-//# sourceMappingURL=chunk-JI4M5K3D.js.map
+//# sourceMappingURL=chunk-6ZDMYMIB.js.map
