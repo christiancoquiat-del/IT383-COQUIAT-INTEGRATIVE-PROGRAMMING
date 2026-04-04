@@ -1,37 +1,10 @@
-<div class="header">
-  <div class="left">
-    <span class="logo">M</span>icroLearn+
+<div class="prof">
+  <div class="profile-card">
+    <img src="assets/me.jpg" alt="Christian L. Coquiat">
+    <h1>Christian L. Coquiat</h1>
+    <p><strong>Age:</strong> 21 years old</p>
+    <p class="location">Brgy. Salvacion Dulag, Leyte</p>
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+    <p style="font-size: 0.8rem; opacity: 0.7;">Updated: January 24, 2026</p>
   </div>
-
-  <div class="right">
-    <a routerLink="/">Home</a>
-    <a routerLink="/about">About</a>
-    <a routerLink="/login">Login</a>
-  </div>
-</div>
-
-<div class="page">
-  <div class="card">
-
-    <h2>Login</h2>
-
-    <div class="input-group">
-      <label>Email</label>
-      <input [(ngModel)]="email" type="email">
-    </div>
-
-    <div class="input-group">
-      <label>Password</label>
-      <input [(ngModel)]="password" type="password">
-    </div>
-
-    <button (click)="Validate()">Sign In</button>
-
-    <p [style.color]="answer !== 'Logged in successfully' ? '#ff6b6b' : '#00ffae'">
-      {{answer}}
-    </p>
-
-  </div>
-</div>
-
-<router-outlet></router-outlet>
+</div>  
