@@ -14,7 +14,7 @@
 
 <div class="page" *ngIf="wantLogin && !wantRegister && !role && !hasLogin">
   <div class="card">
-    <form [formGroup]="loginForm">
+    <form [formGroup]="loginForm" (ngSubmit)="Validate()">
       <h2>Login</h2>
       <div class="input-group">
         <label>Email</label>
@@ -37,7 +37,7 @@
           Password is required
         </small>
       </div>
-      <button type="button" (click)="Validate()">Sign In</button>
+      <button type="submit">Sign In</button>
       <p [style.color]="answer !== 'Login success' ? 'red' : 'green'">
         {{answer}} {{role}}
     </p>
@@ -46,20 +46,21 @@
 </div>
 <div class="page" *ngIf="!wantLogin && wantRegister && !role">
   <div class="card">
+    <form [formGroup]="registerForm" (ngSubmit)="validateRegister()">
     <h2>Register</h2>
     <div class="input-group">
       <label>Username</label>
-      <input [(ngModel)]="usernameReg" type="text">
+      <input formControlName="usernameReg" type="text">
     </div>
     <div class="input-group">
       <label>Email</label>
-      <input [(ngModel)]="emailReg" type="email">
+      <input formControlName="emailReg" type="email">
     </div>
     <div class="input-group">
       <label>Password</label>
-      <input [(ngModel)]="passwordReg" type="password">
+      <input formControlName="passwordReg" type="password">
     </div>
-    <button (click)="validateRegister()">Register</button>
+    <button type="submit">Register</button>
     <p [style.color]="messageReg === 'Successfully registered!' ? 'green' : 'red'">
       {{messageReg}}
     </p>
@@ -69,12 +70,13 @@
         <th>Username</th>
         <th>Type</th>
       </thead>
-      <tbody *ngFor="let users of newuserList">
+      <tbody *ngFor="let users of userList">
         <td>{{users.email}}</td>
         <td>{{users.username}}</td>
         <td>{{users.type}}</td>
       </tbody>
     </table>
+    </form>
   </div>
 </div>
 <router-outlet></router-outlet>
