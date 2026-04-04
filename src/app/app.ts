@@ -31,5 +31,4 @@ export class App {
       this.answer = "Invalid credentials";
     }
   }
-
 }
