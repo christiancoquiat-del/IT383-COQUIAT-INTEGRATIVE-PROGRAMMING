@@ -7,12 +7,12 @@ import { Admin } from './pages/users/admin/admin';
 import { Instructor } from './pages/users/instructor/instructor';
 import { usersModel } from './Models/usersModel';
 
-interface Users {
-  email: string;
-  password: string;
-  type: string;
-  username: string;
-}
+// interface Users {
+//   email: string;
+//   password: string;
+//   type: string;
+//   username: string;
+// }
 
 @Component({
   selector: 'app-root',
@@ -37,25 +37,35 @@ export class App {
   messageReg: any = '';
   hasLogin: boolean = false;
   hasValidated: boolean = false;
-  newuserList: usersModel[] = [];
   submitted = false;
-  userList: Users[] = [
+  userList: usersModel[] = [
     { email: 'chris@gmail.com', password: '123', type: 'admin',username:'chris'},
     { email: 'tian@gmail.com', password: '123', type: 'instructor',username:'tian'},
     { email: 'chan@gmail.com', password: '123', type: 'student', username:'chan'}
   ];
+  private fb = inject(FormBuilder);
+  public loginForm = this.fb.group({ 
+    username: ['', Validators.required], 
+    password: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]], 
+    email: ['', [Validators.required, Validators.email]],
+  });
+  public registerForm = this.fb.group({
+    usernameReg: ['', Validators.required],
+    emailReg: ['', [Validators.required, Validators.email]],
+    passwordReg: ['', [Validators.required, Validators.minLength(3)]],
+  });
   public Validate() {
-    console.log(this.loginForm);
     this.submitted = true;
-
-    if (this.loginForm.invalid) {
-      return;
-    }
-
-    const email = this.loginForm.get("email")?.value;
-    const username = this.loginForm.get("username")?.value;
-    const password = this.loginForm.get("password")?.value;
-    const login = this.userList.find(user => user.email === email && user.password === password && user.username === username);
+    console.log(this.userList);
+    if (this.loginForm.errors) return;
+    const email = this.loginForm.get("email")?.value ?? '';
+    const username = this.loginForm.get("username")?.value ?? '';
+    const password = this.loginForm.get("password")?.value ?? '';
+    const login = this.userList.find(user =>
+      user.email === email &&
+      user.password === password &&
+      user.username === username
+    );
     if (login) {
       this.answer = "Login success";
       this.role = login.type;
@@ -101,28 +111,25 @@ export class App {
     this.wantLogin = true;
     this.wantRegister = false;
   }
-  private fb = inject(FormBuilder);
-  public loginForm = this.fb.group({ 
-    username: ['', Validators.required], 
-    password: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]], 
-    email: ['', [Validators.required, Validators.email]],
-  });
+  
   validateRegister(){
-    const existingUser = this.userList.find(user => user.email === this.emailReg);
-    if(this.emailReg.length <= 0){
+    const usernameReg = this.registerForm.get('usernameReg')?.value;
+    const emailReg = this.registerForm.get('emailReg')?.value;
+    const passwordReg = this.registerForm.get('passwordReg')?.value;
+
+    const existingUser = this.userList.find(user => user.email === emailReg);
+
+    if(!emailReg){
       this.messageReg = "Invalid Email";
     } else if(existingUser){
       this.messageReg = "Email already exists";
     } else {
-      const newUser: Users = {
-        email: this.emailReg,
-        username: this.username,
-        password: this.passwordReg,
-        type: "student"
-      };
+      this.usernameReg = usernameReg!;
+      this.emailReg = emailReg!;
+      this.passwordReg = passwordReg!;
+      this.loadTableValues();
       this.messageReg = "Successfully registered!";
       this.hasValidated = true;
-      this.loadTableValues();
     }
   }
   loadTableValues(){
@@ -132,8 +139,7 @@ export class App {
       password: this.passwordReg,
       type: "student"
     };
-
-    this.newuserList.push(newUser);
+    this.userList.push(newUser);
   }
   logout(){
     this.wantLogin = true;
