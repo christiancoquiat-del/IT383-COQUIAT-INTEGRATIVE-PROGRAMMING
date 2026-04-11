@@ -37,13 +37,21 @@ export class App {
   messageReg: any = '';
   hasLogin: boolean = false;
   hasValidated: boolean = false;
+  wantDashboard = false;
   newuserList: usersModel[] = [];
   userList: Users[] = [
     { email: 'chris@gmail.com', password: '123', type: 'admin',username:'chris'},
     { email: 'tian@gmail.com', password: '123', type: 'instructor',username:'tian'},
     { email: 'chan@gmail.com', password: '123', type: 'student', username:'chan'}
   ];
-
+  wantPortfolio(){
+    this.wantProfile = true;
+    this.wantDashboard = false;
+  }
+  wantDashboards(){
+    this.wantDashboard = true;
+    this.wantProfile = false;
+  }
   public Validate() {
     const login = this.userList.find(user => user.email === this.email && user.password === this.password && user.username === this.username);
     const is_registered = this.newuserList.find(user => user.email === this.email && user.password === this.password && user.username === this.username);
