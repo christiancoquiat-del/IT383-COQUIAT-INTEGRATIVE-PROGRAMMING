@@ -31,7 +31,9 @@ export class App {
   emailReg: string = '';
   passwordReg: string = '';
   resultReg: any = '';
+  wantProfile = false;
   messageReg: any = '';
+  wantDashboard = false;
   hasLogin: boolean = false;
 
   userList: Users[] = [
@@ -46,6 +48,7 @@ export class App {
       this.answer = 'Login success';
       this.role = login.type;
       this.hasLogin = true;
+      this.wantDashboard = true;
     } else {
       this.answer = 'Invalid login';
       this.role = 'Unknown user.';
@@ -62,6 +65,11 @@ export class App {
     this.wantRegister = false;
   }
 
+  wantPortfolio(){
+    this.wantProfile = true;
+    this.wantDashboard = false;
+  }
+
   validateRegister(){
     const existingUser = this.userList.find(
       user => user.email === this.emailReg
@@ -76,6 +84,10 @@ export class App {
       };
       this.messageReg = "Successfully registered!";
     }
+  }
+  wantDashboards(){
+    this.wantDashboard = true;
+    this.wantProfile = false;
   }
   logout(){
     this.wantLogin = true;
