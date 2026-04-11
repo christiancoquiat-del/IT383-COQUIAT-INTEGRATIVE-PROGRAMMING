@@ -69,9 +69,9 @@
   </div>
 </div>
 <router-outlet></router-outlet>
-<app-student *ngIf="role === 'student'" [username]="username"></app-student>
-<app-admin *ngIf="role === 'admin'" [username]="username"></app-admin>
-<app-instructor *ngIf="role === 'instructor'" [username]="username"></app-instructor>
+<app-student *ngIf="role === 'student' && wantDashboard" [username]="username"></app-student>
+<app-admin *ngIf="role === 'admin' && wantDashboard" [username]="username"></app-admin>
+<app-instructor *ngIf="role === 'instructor' && wantDashboard" [username]="username"></app-instructor>
 <div class="prof" *ngIf="hasLogin && wantProfile">
   <div class="profile-card">
     <img src="me.jpg" alt="Christian L. Coquiat">

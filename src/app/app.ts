@@ -38,6 +38,7 @@ export class App {
   hasLogin: boolean = false;
   hasValidated: boolean = false;
   wantDashboard = false;
+  wantProfile = false;
   newuserList: usersModel[] = [];
   userList: Users[] = [
     { email: 'chris@gmail.com', password: '123', type: 'admin',username:'chris'},
@@ -61,6 +62,8 @@ export class App {
       this.username = login.username;
       this.email = login.email;
       this.hasLogin = true;
+      this.wantDashboard = true;
+      this.wantProfile = false;
     } 
     else if (is_registered) {
       this.answer = 'Login success';
