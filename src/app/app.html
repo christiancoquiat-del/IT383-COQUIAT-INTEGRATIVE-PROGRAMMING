@@ -53,9 +53,9 @@
 </div>
 
 <router-outlet></router-outlet>
-<app-student *ngIf="role === 'student'"></app-student>
-<app-admin *ngIf="role === 'admin'"></app-admin>
-<app-instructor *ngIf="role === 'instructor'"></app-instructor>
+<app-student *ngIf="role === 'student' && wantDashboard"></app-student>
+<app-admin *ngIf="role === 'admin' && wantDashboard "></app-admin>
+<app-instructor *ngIf="role === 'instructor' && wantDashboard"></app-instructor>
 <div class="prof" *ngIf="hasLogin && wantProfile">
   <div class="profile-card">
     <img src="me.jpg" alt="Christian L. Coquiat">

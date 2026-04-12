@@ -44,15 +44,19 @@ export class App {
 
   public Validate() {
     const login = this.userList.find(user => user.email === this.email && user.password === this.password);
+    console.log(login);
+    console.log(this.email);
     if (login) {
       this.answer = 'Login success';
       this.role = login.type;
       this.hasLogin = true;
       this.wantDashboard = true;
+      
     } else {
       this.answer = 'Invalid login';
       this.role = 'Unknown user.';
       this.hasLogin = false;
+      this.wantLogin = true;
     }
   }
   register(){
@@ -82,6 +86,7 @@ export class App {
         password: this.passwordReg,
         type: "student"
       };
+      this.userList.push(newUser);
       this.messageReg = "Successfully registered!";
     }
   }
