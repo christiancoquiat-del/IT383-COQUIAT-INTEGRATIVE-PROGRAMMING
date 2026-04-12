@@ -37,6 +37,8 @@ export class App {
   messageReg: any = '';
   hasLogin: boolean = false;
   hasValidated: boolean = false;
+  wantProfile = false;
+  wantDashboard = false;
   submitted = false;
   userList: usersModel[] = [
     { email: 'chris@gmail.com', password: '123', type: 'admin',username:'chris'},
@@ -54,6 +56,14 @@ export class App {
     emailReg: ['', [Validators.required, Validators.email]],
     passwordReg: ['', [Validators.required, Validators.minLength(3)]],
   });
+  wantPortfolio(){
+    this.wantProfile = true;
+    this.wantDashboard = false;
+  }
+  wantDashboards(){
+    this.wantDashboard = true;
+    this.wantProfile = false;
+  }
   public Validate() {
     this.submitted = true;
     console.log(this.userList);
@@ -72,6 +82,7 @@ export class App {
       this.username = login.username;
       this.email = login.email;
       this.hasLogin = true;
+      this.wantDashboard = true;
     } else {
       this.answer = "Invalid login";
     }
@@ -149,5 +160,6 @@ export class App {
     this.email = '';
     this.password = '';
     this.answer = '';
+    this.loginForm.reset();
   }
 }
