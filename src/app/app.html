@@ -4,46 +4,68 @@
   </div>
 
   <div class="right">
-    <a title="Display Only">Home</a>
-    <a title="Display Only">About</a>
+    <a (click)="wantDashboards()">Home</a>
+    <a title="Display only">About</a>
     <a *ngIf="wantRegister" (click)="login()">Login</a>
     <a *ngIf="wantLogin && !hasLogin" (click)="register()">Register</a>
+    <a *ngIf="hasLogin" (click)="wantPortfolio()">Portfolio</a>
     <a *ngIf="hasLogin" (click)="logout()">Logout</a>
   </div>
 </div>
-
-<!-- LOGIN -->
 <div class="page" *ngIf="wantLogin && !wantRegister && !role && !hasLogin">
   <div class="card">
     <form [formGroup]="loginForm" (ngSubmit)="Validate()">
       <h2>Login</h2>
 
       <input formControlName="email" placeholder="Email">
+      <div *ngIf="submitted && loginForm.get('email')?.invalid">
+        Valid email required
+      </div>
       <input formControlName="username" placeholder="Username">
+      <div *ngIf="submitted && loginForm.get('username')?.invalid">
+        Username required
+      </div>
       <input formControlName="password" type="password" placeholder="Password">
-
+      <div *ngIf="submitted && loginForm.get('password')?.invalid">
+        Password must be at least 3 characters
+      </div>
       <button type="submit">Sign In</button>
 
       <p>{{answer}} {{role}}</p>
     </form>
   </div>
 </div>
-
-<!-- REGISTER -->
 <div class="page" *ngIf="!wantLogin && wantRegister && !role">
   <div class="card">
     <form [formGroup]="registerForm" (ngSubmit)="validateRegister()">
       <h2>Register</h2>
 
       <input formControlName="usernameReg" placeholder="Username">
+      <div *ngIf="submitted && registerForm.get('usernameReg')?.invalid">
+        Username is required
+      </div>
       <input formControlName="emailReg" placeholder="Email">
+      <div *ngIf="submitted && registerForm.get('emailReg')?.invalid">
+        <small *ngIf="registerForm.get('emailReg')?.errors?.['required']">
+          Email is required
+        </small>
+        <small *ngIf="registerForm.get('emailReg')?.errors?.['email']">
+          Invalid email format
+        </small>
+      </div>
       <input formControlName="passwordReg" type="password" placeholder="Password">
-
+      <div *ngIf="submitted && registerForm.get('passwordReg')?.invalid">
+        <small *ngIf="registerForm.get('passwordReg')?.errors?.['required']">
+          Password is required
+        </small>
+        <small *ngIf="registerForm.get('passwordReg')?.errors?.['minlength']">
+          Password must be at least 3 characters
+        </small>
+      </div>
+      
       <button type="submit">Register</button>
 
       <p>{{messageReg}}</p>
-
-      <!-- 🔍 SEARCH INPUT (Reactive) -->
       <input
         type="text"
         placeholder="Search users..."
@@ -67,17 +89,38 @@
             <td>{{users.username}}</td>
             <td>{{users.type}}</td>
             <td>
-              <button (click)="editUser(users)">Edit</button>
-              <button (click)="deleteUser(users)">Delete</button>
+              <button (click)="editUser(users)" class="edit">Edit</button>
+              <button (click)="deleteUser(users)" class="edit">Delete</button>
             </td>
           </tr>
         </tbody>
       </table>
+      <div *ngIf="editingUser" class="card">
+  <h2>Edit User</h2>
+
+  <form [formGroup]="editForm" (ngSubmit)="updateUser()">
+    <input formControlName="username" placeholder="Username">
+    <input formControlName="email" placeholder="Email">
+    <input formControlName="password" type="password" placeholder="Password">
+
+    <button type="submit" class="edit">Save</button>
+    <button type="button" class="edit" (click)="editingUser = null">Cancel</button>
+  </form>
+</div>
   </div>
 </div>
 
 <router-outlet></router-outlet>
-
-<app-student *ngIf="role === 'student'" [username]="username"></app-student>
-<app-admin *ngIf="role === 'admin'" [username]="username"></app-admin>
-<app-instructor *ngIf="role === 'instructor'" [username]="username"></app-instructor>
+<app-student *ngIf="role === 'student' && wantDashboard" [username]="username"></app-student>
+<app-admin *ngIf="role === 'admin' && wantDashboard " [username]="username"></app-admin>
+<app-instructor *ngIf="role === 'instructor' && wantDashboard" [username]="username"></app-instructor>
+<div class="prof" *ngIf="hasLogin && wantProfile">
+  <div class="profile-card">
+    <img src="me.jpg" alt="Christian L. Coquiat">
+    <h1>Christian L. Coquiat</h1>
+    <p><strong>Age:</strong> 21 years old</p>
+    <p class="location">Brgy. Salvacion Dulag, Leyte</p>
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+    <p style="font-size: 0.8rem; opacity: 0.7;">Updated: January 24, 2026</p>
+  </div>
+</div>  

@@ -27,12 +27,14 @@ export class App {
   hasLogin = false;
   hasValidated = false;
   submitted = false;
-
+  wantProfile = false;
+  wantDashboard = false;
   role = '';
   username = '';
   email = '';
   answer = '';
   messageReg = '';
+  submittedForm = false;
 
   searchControl = new FormControl('');
   filteredUsers$!: Observable<any[]>;
@@ -50,6 +52,13 @@ export class App {
     usernameReg: ['', Validators.required],
     emailReg: ['', [Validators.required, Validators.email]],
     passwordReg: ['', [Validators.required, Validators.minLength(3)]],
+  });
+
+  editingUser: usersModel | null = null;
+  editForm = this.fb.group({
+    username: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(3)]],
   });
 
   ngOnInit() {
@@ -74,21 +83,25 @@ export class App {
   }
 
   Validate() {
+    this.submittedForm = true;
     this.submitted = true;
     if (this.loginForm.invalid) return;
-
     const { email, username, password } = this.loginForm.value;
-
-    const login = this.userService.login(email!, password!, username!);
-
+    const login = this.userService.login(
+      email!.trim().toLowerCase(),
+      username!.trim().toLowerCase(),
+      password!
+    );
     if (login) {
       this.answer = "Login success";
       this.role = login.type;
       this.username = login.username;
       this.email = login.email;
       this.hasLogin = true;
+      this.wantDashboard = true;
     } else {
       this.answer = "Invalid Credentials";
+      this.wantDashboard = false;
     }
   }
 
@@ -101,17 +114,26 @@ export class App {
     this.wantLogin = true;
     this.wantRegister = false;
   }
-
+  wantPortfolio(){
+    this.wantProfile = true;
+    this.wantDashboard = false;
+  }
+  wantDashboards(){
+    this.wantProfile = false;
+    this.wantDashboard = true;
+  }
   // ✅ FIXED (no private access)
   validateRegister() {
-    const username = this.registerForm.value.usernameReg!;
-    const email = this.registerForm.value.emailReg!;
-    const password = this.registerForm.value.passwordReg!;
+    this.submitted = true;
 
-    if (!email) {
-      this.messageReg = "Invalid Email";
+    if (this.registerForm.invalid) {
+      this.messageReg = "Please fix form errors before registering";
       return;
     }
+
+    const username = this.registerForm.value.usernameReg!.trim().toLowerCase();
+    const email = this.registerForm.value.emailReg!.trim().toLowerCase();
+    const password = this.registerForm.value.passwordReg!;
 
     const findUser = this.userService.findUserByEmail(email);
 
@@ -130,21 +152,32 @@ export class App {
     this.messageReg = "Successfully registered!";
     this.hasValidated = true;
     this.registerForm.reset();
+    this.submitted = false;
   }
 
   editUser(user: usersModel) {
-    const newUsername = prompt("Enter new username:", user.username);
-    const newEmail = prompt("Enter new email:", user.email);
-    const newPassword = prompt("Enter new password:", user.password);
-
-    if (!newUsername || !newEmail || !newPassword) return;
-
-    this.userService.updateUser(user.email, {
-      username: newUsername.trim(),
-      email: newEmail.trim().toLowerCase(),
-      password: newPassword,
-      type: user.type
+    this.editingUser = user;
+    this.editForm.patchValue({
+      username: user.username,
+      email: user.email,
+      password: user.password
     });
+  }
+
+  updateUser() {
+    if (!this.editingUser || this.editForm.invalid) return;
+
+    const updated = {
+      username: this.editForm.value.username!.trim(),
+      email: this.editForm.value.email!.trim().toLowerCase(),
+      password: this.editForm.value.password!,
+      type: this.editingUser.type
+    };
+
+    this.userService.updateUser(this.editingUser.email, updated);
+
+    this.editingUser = null;
+    this.editForm.reset();
   }
 
   deleteUser(user: usersModel) {
@@ -160,5 +193,9 @@ export class App {
     this.hasLogin = false;
     this.role = '';
     this.answer = '';
+    this.loginForm.reset();
+    this.submitted = false;
+    this.messageReg = '';
+    this.hasValidated = false;
   }
 }

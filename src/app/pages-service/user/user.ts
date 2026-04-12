@@ -96,7 +96,7 @@ export class User {
   }
 
   // 🔐 LOGIN
-  login(email: string, password: string, username: string) {
+  login(email: string, username:string, password: string) {
     return this.users.find(user =>
       user.matchesEmail(email) &&
       user.password === password &&
